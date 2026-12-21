@@ -1,6 +1,6 @@
 // Text From Dad — one English line, at most 160 characters.
 // Usage: bun run main.ts   (or: node main.ts)
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 const line: string =
   "Hi Hungry, I'm Dad — dinner's at six, and yes, I typed this entire text with one finger, so no snack requests.";
@@ -12,6 +12,7 @@ if (line.includes("\n")) {
   throw new Error("line must be a single line");
 }
 
-writeFileSync(new URL("./entry.txt", import.meta.url), line + "\n");
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", line + "\n");
 console.log(line);
 console.log(`(${line.length}/160 characters)`);
